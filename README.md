@@ -59,31 +59,37 @@ The base maps and the 3D terrain need no account or key either.
 
 ## Folders
 
-An optional file named `.env` beside `FlightPlannerApp.exe` can set where the app works.
-All four lines are optional; these are the defaults. Use single quotes so the backslashes
-survive.
+The app makes its folders itself, the first time it needs them:
 
-```
-DEM_DIR='c:\temp\dem'
-TASK_DIR='c:\temp\task'
-LOG_DIR='c:\temp\log'
-OUT_DIR='c:\temp\out'
-```
-
-| Folder | Holds | Created by |
-|---|---|---|
-| `c:\temp\dem` | Elevation tiles, downloaded once each | The app |
-| `c:\temp\task` | One folder per task — see below | **You** — it must exist |
-| `c:\temp\log` | `logYYYYMMDD.txt`, one per day | The app |
-| `c:\temp\out` | GeoJSON, CSV and JSON the app writes | The app |
+| Folder | Holds |
+|---|---|
+| `Documents\FlightPlanner\Tasks` | Your tasks: one folder per task — see below |
+| `%LOCALAPPDATA%\FlightPlanner\dem` | Elevation tiles, downloaded once each |
+| `%LOCALAPPDATA%\FlightPlanner\log` | `logYYYYMMDD.txt`, one per day |
+| `%LOCALAPPDATA%\FlightPlanner\out` | GeoJSON, CSV and JSON the app writes |
 
 Your settings (resolution, MacCready and so on) are kept in
-`%LOCALAPPDATA%\FlightPlanner\settings.json`; delete it to go back to the defaults.
+`%LOCALAPPDATA%\FlightPlanner\settings.json`; delete it to go back to the defaults. Paste
+`%LOCALAPPDATA%\FlightPlanner` into Explorer's address bar to open that folder. Everything
+there can be deleted: tiles download again, and logs and output are made again.
 
-A task folder holds the task and whatever goes with it:
+To use other folders, put a file named `.env` beside `FlightPlannerApp.exe` with any of
+these lines (single quotes keep the backslashes):
 
 ```
-c:\temp\task\Yosemite\
+TASK_DIR='d:\gliding\tasks'
+DEM_DIR='d:\gliding\dem'
+LOG_DIR='d:\gliding\log'
+OUT_DIR='d:\gliding\out'
+```
+
+Tasks can live anywhere, but **Load Task Plan**, **Load Route** and **Save Route** open in
+`Documents\FlightPlanner\Tasks` at first, then wherever you last were; Save Route opens in
+the task's own folder. A task folder holds the task and whatever goes with it — keep the
+`.WPR` beside the `.pln`, as task setup looks for it there:
+
+```
+Documents\FlightPlanner\Tasks\Yosemite\
     SSC US Mammoth Yosemite 238.pln              the task        (File ▸ Load Task Plan)
     SSC 311 High Cu T10-14 SW15 - 24v2.WPR       weather preset  (asked for at task setup)
     SSC US Mammoth Yosemite 238_plan_route.json  a saved plan    (optional)
@@ -144,7 +150,8 @@ including guide lines and how to read the result. The
 
 1. The map shows when the app opens.
 2. **File ▸ Load Task Plan** and **Plan Route** on an area you have not used before: files
-   appear under `c:\temp\dem` and the log shows them downloading. Ground heights are working.
+   appear under `%LOCALAPPDATA%\FlightPlanner\dem` and the log shows them downloading.
+   Ground heights are working.
 3. Press **3D**: the terrain rises. The terrain tiles are reachable.
 4. With MSFS 2024 running in Developer Mode, **Connect**: the glider appears on the map.
 
@@ -168,8 +175,9 @@ DEV_MODE=true
 
 ## Reporting a problem
 
-Please include the version, what you were doing, and the day's log from `c:\temp\log`. The
-log holds no personal data, but it does name your task folders.
+Please include the version, what you were doing, and the day's log from
+`%LOCALAPPDATA%\FlightPlanner\log`. The log holds no personal data, but it does name your
+task folders.
 
 ## Credits
 
