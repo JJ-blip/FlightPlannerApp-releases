@@ -5,6 +5,12 @@ Plan Route works out the fastest way round a task for your glider on the day's w
 It mainly looks for lift you can use: ridge lift on the windward faces, and thermals where
 it has to climb. It's best at choosing the route; treat its times as estimates.
 
+## Getting started
+Download the release zip and unzip it into a folder of its own. Run `FlightPlannerApp.exe`;
+the first time, Windows warns that it protected your PC: choose **More info → Run anyway**.
+That's all. No further setup is needed unless you want to change the default folders (see
+the README).
+
 ## Before you plan
 1. **Load the task:** File › Load Task Plan, then choose the task's .PLN.
 2. **Weather:** the planner uses the task's weather preset (.WPR). If it can't find one, it
@@ -73,6 +79,36 @@ mouse over it to see the point on the map.
 - **▲ with a height:** another crest or pass, on the ground, with the ground's height.
 - Hover near one to read its details under the profile.
 
+## What a spot is worth
+Press on the map and the label shows the ground height there, and with a plan loaded, what
+the spot is worth to you in the plan's wind:
+
+`18,160 ft, 56° off the wind 20 kt,`
+`lift 5.5 kt to about 22,260 ft`
+`face 2.4 nm,`
+`climb 4.1 kt: +760 ft a pass`
+
+While you hold the mouse down, the face it has found is outlined on the map.
+
+- **The angle** is how the face meets the wind: 0° is straight onto it.
+- **The lift** is the ridge lift just above the ground (100 m) at the spot.
+- **The face** is the whole windward slope the spot is on: the area round it facing the
+  wind within 45° of the same way, where the lift beats your glider's minimum sink, out to
+  8 km. Pressing anywhere on one face gives the same face. The label moves clear of the outline.
+- **The face length** is its effective length: the strip you can work at the spot's
+  height (100-400 m above the ground below you), measured across the wind. It is what one
+  pass flies, so it is usually much shorter than the outline.
+- **"To about"** is the highest you can climb on the face, by the planner's own rules for
+  beating a ridge: at each height there must still be a strip of face 100-400 m below you
+  at least 750 m long across the wind, with lift that beats your sink, and you can't go
+  more than 100 m above its crest. Where a ridge rises to a point, the climb stops where
+  the face gets too short, well below the top. **Climb** is the average over that climb,
+  and **a pass** is one run along the strip at your height. Near the very top you may see
+  "too little face here to climb".
+- On a lee slope it shows the **sink** instead; on flat ground, **no ridge lift**.
+- These are the planner's own figures. On big, steep faces they read low (Everest's walls by
+  up to a third), so treat them there as a minimum.
+
 ## Key crossings (✕)
 An **✕ with a height** marks a ridge where your height decides whether the route works.
 Most crests are not marked, only the two kinds where you commit:
@@ -120,6 +156,28 @@ it at (100 m above that), and how much more height you need.
 **How to use it:** find the height before you go further in, or choose another way out
 while you still can.
 
+## Turn sign
+A **blue disc** below and to the left of your glider shows which way to go at the plan's next
+turn, like a sat nav: bear, turn, sharp or U-turn, left or right. In the last 30 seconds it
+counts down. It only shows with the map **track-up and centred on the glider** (N/T and C).
+
+- **Off the line it works from your nose.** The arrow is the direction the plan leaves the
+  turn, measured from your heading, so it's right even when you're off the line. If you're
+  already pointing that way, no sign appears. It only ever points the same way as the plan's
+  turn: if you're so far off that it would point the other way, rejoin the line instead.
+- **Within about 600 m of the line** the arrow follows the plan's own turn, so it doesn't
+  swing as you weave along a ridge. **Further off,** only turns of 45° or more get a sign, as small
+  bends on a line you're not on don't matter.
+- **U-turns** can be flown either way round, so their side comes from where you are.
+- **It appears** about a minute before a turn of 20° or more, within 5 km of it. Turnpoints
+  count as turns.
+- **It hides while you're circling,** as the arrow would spin.
+- **With the what-if glider,** which doesn't move, it shows the distance instead of seconds,
+  from 3 km out. Set the map track-up and centred to see it.
+- **It isn't tied to the node card.** The card moves on to the next node about 1 km before
+  reaching one, to show the leg ahead, while the sign covers the turn right in front of you.
+- It points straight at where the plan goes, not along a way through the terrain.
+
 ## Losing your lead
 A **solid amber card** in the same place as the gap card warns that a height lead over the
 plan is being spent with a pass still ahead:
@@ -150,7 +208,7 @@ tops up the height with a thermal climb. Without it, the route would either fall
 
 **What it doesn't tell you:** where a thermal is. The planner doesn't know where real
 thermals are. The climb marker only shows **the point by which the extra height is
-needed**, and the Plan Summary shows how much.
+needed**, and the Route Summary shows how much.
 
 **How to use it:** read a climb marker as *"I need this much more height by about here"*.
 Look for lift before you reach it, whether that's a thermal, a ridge or straight-line lift
@@ -173,4 +231,8 @@ on the way.
   on a diagonal one.
 
   ![Field Guides: the area searched compared with the starting lines, for an east–west and a diagonal leg](RoutePlanning-FieldArea.svg)
+- **No planned speed is over 154 kt true airspeed,** the B21 tracker's limit at every height.
+  Speeds on the node card are true airspeeds, so at height they read higher than your airspeed
+  indicator; the plan never asks for more than 154. To plan without the limit, put
+  `TRACKER_VNE=false` in the `.env` file beside the app.
 - **Use the plan to pick the route.** Its times are a guide, not a promise.

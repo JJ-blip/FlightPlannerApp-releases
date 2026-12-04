@@ -1,7 +1,7 @@
 # FlightPlanner
 
-Windows releases of FlightPlanner — ridge and thermal route planning for glider tasks in
-Microsoft Flight Simulator 2024.
+Ridge and thermal route planning for glider tasks in Microsoft Flight Simulator 2024, for
+Windows.
 
 > **Not for real flying.** This is built for Microsoft Flight Simulator. Its terrain,
 > weather and lift are the simulator's, not the real world's, so nothing here should be
@@ -13,17 +13,14 @@ weather. It looks for lift you can use: ridge lift on the windward faces, therma
 has to climb. It is best at choosing the *route*; treat its times as estimates. It adds
 little on thermal-only tasks.
 
-**[Download the latest release](../../releases/latest)**
-
-This repository holds the releases and the user documentation only. The source is kept
-separately.
+**[Download the latest release](https://github.com/JJ-blip/FlightPlannerApp-releases/releases/latest)**
 
 ## What you need
 
 | | |
 |---|---|
 | Windows 10 (1809 or later) or Windows 11, x64 | |
-| A free NASA Earthdata account | For ground heights. Without it the app opens but cannot plan. See below. |
+| An internet connection | Ground heights and maps download as they are needed. No account or key. |
 | Microsoft Flight Simulator 2024 | Optional — only to show the glider live on the map. Planning works without it. |
 
 Nothing else to install. The download is self-contained: it does not need the .NET runtime
@@ -32,44 +29,39 @@ or the Windows App SDK on your machine.
 ## Installing
 
 1. Download `FlightPlanner-<version>-win-x64.zip` from the
-   [latest release](../../releases/latest).
+   [latest release](https://github.com/JJ-blip/FlightPlannerApp-releases/releases/latest).
 2. **Unblock the zip before you extract it:** right-click it → Properties → tick
    **Unblock** → OK. Windows marks downloaded files, and everything inside the zip inherits
    the mark if you skip this.
 3. Extract it anywhere you can write to — your own folder, not `Program Files`.
-4. Create the `.env` file described in the next section, beside `FlightPlannerApp.exe`.
-5. Run `FlightPlannerApp.exe`. The app is not code-signed, so the first run brings up
+4. Run `FlightPlannerApp.exe`. The app is not code-signed, so the first run brings up
    "Windows protected your PC": **More info → Run anyway**.
 
-To update, extract the new version over the old folder, or into a new one and copy your
-`.env` across. Nothing is installed and nothing is written to the registry, so removing the
-folder removes the app.
+To update, extract the new version over the old folder, or into a new one and copy any
+`.env` you made (see Folders) across. Nothing is installed and nothing is written to the
+registry, so removing the folder removes the app.
 
-## Ground heights: the Earthdata token
+## Ground heights
 
-Terrain heights come from NASA's SRTM 1-arc-second elevation tiles, downloaded as they are
-needed and then kept on disk. They need a free account.
+Terrain heights come from the **Copernicus DEM GLO-30** (1 arc-second, about 30 m), fetched
+anonymously from AWS Open Data as each 1° tile is first needed and then kept on disk. No
+account is needed. A tile is a download of about 43 MB, so the first plan in a new area
+takes a little longer.
 
-1. Register at [urs.earthdata.nasa.gov](https://urs.earthdata.nasa.gov).
-2. Sign in, open **Generate Token**, and generate one.
-3. Create a file named `.env` beside `FlightPlannerApp.exe`, holding:
+Tiles already on disk from an earlier version (NASA SRTM) are still used. The two agree to
+within tens of feet; for one source throughout, point `DEM_DIR` at an empty folder.
 
-   ```
-   EARTHDATA_BEARER_TOKEN=<your token>
-   ```
+**Optional — a NASA Earthdata token.** Earlier versions needed one. It is now used only as a
+fallback, for the rare tile Copernicus does not have, and only if you have set it. If you
+already have a `.env` with `EARTHDATA_BEARER_TOKEN=…`, you can keep it or delete the line.
 
-The token is yours alone — don't share it. It expires after about 60 days; put a reminder
-in your diary. When it lapses, downloads stop, the log says "Earthdata authentication
-failed … check EARTHDATA_BEARER_TOKEN", and only tiles already on disk are used. Generate a
-new token and replace the value. If a fresh token still fails, check in your Earthdata
-profile that the LP DAAC data applications are authorised.
-
-The base maps and the 3D terrain need no account or key.
+The base maps and the 3D terrain need no account or key either.
 
 ## Folders
 
-`.env` can also set where the app works. All four lines are optional; these are the
-defaults. Use single quotes so the backslashes survive.
+An optional file named `.env` beside `FlightPlannerApp.exe` can set where the app works.
+All four lines are optional; these are the defaults. Use single quotes so the backslashes
+survive.
 
 ```
 DEM_DIR='c:\temp\dem'
@@ -80,7 +72,7 @@ OUT_DIR='c:\temp\out'
 
 | Folder | Holds | Created by |
 |---|---|---|
-| `c:\temp\dem` | SRTM elevation tiles, downloaded once each | The app |
+| `c:\temp\dem` | Elevation tiles, downloaded once each | The app |
 | `c:\temp\task` | One folder per task — see below | **You** — it must exist |
 | `c:\temp\log` | `logYYYYMMDD.txt`, one per day | The app |
 | `c:\temp\out` | GeoJSON, CSV and JSON the app writes | The app |
@@ -98,6 +90,10 @@ c:\temp\task\Yosemite\
     *.igc / *.csv                                pilots' flights (optional)
 ```
 
+The wind comes from the weather preset's file name: a compass point and knots as a word of
+its own — `SW15` above is 15 kt from the south-west. A preset whose name has none cannot be
+planned; rename it to include the wind (`N0` for calm).
+
 ## Using it
 
 - **File ▸ Load Task Plan** opens a task's `.pln`. Task setup follows: the weather preset
@@ -105,17 +101,40 @@ c:\temp\task\Yosemite\
 - **File ▸ Route ▸ Plan Route** plans it. The line is coloured by what the glider is doing
   — ridge green, glide red, sink orange, climbs purple dots — and each node carries a card:
   the height there, how to reach it and what follows.
-- **File ▸ Route ▸ Show Plan Summary** and **Show Profile** give the summary and the height
+- **File ▸ Route ▸ Show Route Summary** and **Show Profile** give the summary and the height
   over the ground along a leg.
-- **File ▸ Route ▸ Save Route / Load Route** keep a plan.
+- Where two lines on a leg are too close to call, the plan also offers a **second line**,
+  drawn dashed with its time difference. Click it and **Use this line** to fly it instead;
+  the summary follows. **File ▸ Route ▸ Show Alternative Lines** hides them once you have
+  chosen.
+- **File ▸ Route ▸ Save Route / Load Route** keep a plan. Load Route also opens the task the
+  route was planned from, with its weather and glider, if the `.pln` is still where it was —
+  ready to plan again.
+- **◀ All ▶** on the map shows the whole route or one leg at a time; following the glider,
+  the next leg appears as the turnpoint nears.
+- In **3D**, **Fly** flies the plan through the terrain in a chase view.
 - If the plan misses a line you wanted, **Ctrl + click** along it on the map to draw a guide
   line and plan again; the route then follows it. Guide lines are saved with the plan.
-- **File ▸ Load IGC** draws a pilot's flight.
+- **File ▸ Load IGC** draws a pilot's flight, up to the finish, a landout or a slew after
+  the start.
 
-On the map: a click shows the ground height under the pointer. **N / T** switch north-up
-and track-up, **C** centres on the glider, **R** clears the vario trail. Without the sim,
-**Shift + click** drops a what-if glider and every route line then shows the height above
-ground it would arrive with. **Connect** links to MSFS 2024.
+On the map:
+
+- A click shows the ground height under the pointer.
+- **Ctrl + clicks** draw a line; releasing Ctrl finishes it, and its ends and highest point
+  are labelled with their heights. Click a line to select it: **Delete** removes it, **D**
+  removes all drawn lines. **Load / Save** (top right) read and write the lines.
+- Without the sim, **Shift + click** drops a what-if glider: at the plan's height on a plan
+  line, otherwise 1,000 ft above the ground (or the start's maximum height inside the start
+  cylinder). **Shift + drag** from open map drops it where you let go, 1,000 ft above the
+  ground where you pressed; **Shift + drag** on the glider turns it. Click it for its height,
+  glider, wind and MacCready, or to remove it. Every route line then shows the height above
+  ground it would arrive with (**Direct**, or **Follow Route**).
+- **Connect** links to MSFS 2024: the glider is drawn where it is, with its height, airspeed
+  and the wind, and the arrival heights follow it.
+- **N / T** north-up or track-up, **C** centres on the glider, **R** clears the vario trail.
+  The selectors change the base map (Terrain, Topo, OpenStreetMap) and the vario (Off,
+  Netto, Total Energy).
 
 [**Route planning — a quick guide**](RoutePlanning-UserGuide.md) covers planning properly,
 including guide lines and how to read the result. The
@@ -124,15 +143,15 @@ including guide lines and how to read the result. The
 ## Does it work? A first run check
 
 1. The map shows when the app opens.
-2. **File ▸ Load Task Plan** on an area you have not used before: files appear under
-   `c:\temp\dem` and the log shows them downloading. Earthdata is working.
+2. **File ▸ Load Task Plan** and **Plan Route** on an area you have not used before: files
+   appear under `c:\temp\dem` and the log shows them downloading. Ground heights are working.
 3. Press **3D**: the terrain rises. The terrain tiles are reachable.
 4. With MSFS 2024 running in Developer Mode, **Connect**: the glider appears on the map.
 
 | Symptom | Likely cause |
 |---|---|
-| "Earthdata authentication failed" in the log | Token missing or expired — generate a new one |
-| Planning works on old areas but not new ones | The same: no new tiles can be downloaded |
+| Planning works on old areas but not new ones | New elevation tiles cannot be downloaded — check the internet connection and the log for "Copernicus" |
+| "Earthdata authentication failed" in the log | Only if you set the optional token: it has expired. Generate a new one or delete the line |
 | "3D terrain tiles … cannot be reached" | No internet, or the terrain tile service is down |
 | Blank map | The app could not reach the base map tiles; check the log |
 | The sim never connects | MSFS 2024 is not in Developer Mode |
@@ -156,6 +175,10 @@ log holds no personal data, but it does name your task folders.
 
 Base maps are fetched anonymously: Google terrain, OpenTopoMap and
 [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. 3D terrain is
-[Mapterhorn](https://mapterhorn.com/attribution/) open data. Elevation is NASA SRTM
-1-arc-second via the [LP DAAC](https://lpdaac.usgs.gov/). Tasks come from the B21 Task
-Planner.
+[Mapterhorn](https://mapterhorn.com/attribution/) open data. Google terrain is used for
+personal, non-commercial use only. Elevation is produced using Copernicus WorldDEM-30 © DLR
+e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by
+the European Union and ESA; all rights reserved. Earlier tiles, and the optional fallback,
+are NASA SRTM 1-arc-second via the [LP DAAC](https://lpdaac.usgs.gov/). Tasks come from the
+B21 Task Planner. `THIRD-PARTY-NOTICES.md`, in the download beside the app, lists the
+software used and its licences.

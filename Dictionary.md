@@ -34,7 +34,7 @@ The terms used in the FlightPlanner app (FlightPlannerApp) and its planner (Flig
 
 **Route line** — A line you draw on the map (Ctrl + clicks; release Ctrl to finish). Its ends and its highest point are labelled with ground elevations. The Add / Delete drop-down switches between drawing and deleting (Ctrl + click near a line).
 
-**Guide line** — A route line drawn while planning, which Plan Route treats as your preferred line for one leg: it flies to it, along it in the direction you drew it, then on to the turnpoint. It is kept within 300 m (about 0.16 nm) either side of what you drew. A guide line belongs to the leg it adds least distance to. It is ignored, and the plan summary says why, if it is more than 10 km (5.4 nm) from that leg, if two legs fit it equally, or if what is left outside the task cylinders is too short. Parts inside a cylinder are dropped.
+**Guide line** — A route line drawn while planning, which Plan Route treats as your preferred line for one leg: it flies to it, along it in the direction you drew it, then on to the turnpoint. It is kept within 300 m (about 0.16 nm) either side of what you drew. A guide line belongs to the leg it adds least distance to. It is ignored, and the route summary says why, if it is more than 10 km (5.4 nm) from that leg, if two legs fit it equally, or if what is left outside the task cylinders is too short. Parts inside a cylinder are dropped.
 
 **Plan line** — A line drawn by Plan Route: one per leg, along the planned route, with its nodes. It is coloured by what the glider does along it (a legend shows while a plan is on the map):
 - **green, ridge**: model lift at the plan's height of 2 kt (1 m/s) or more, for at least 0.3 nm;
@@ -95,13 +95,13 @@ Drag the card to move it; double-click to put it back.
 
 **Profile** — File ▸ Route ▸ Show Profile: a draggable panel with the plan's height along one leg at a time (◀ ▶ to step). The ground is filled, a dashed line marks the plan's floor 330 ft above it, the plan's height is coloured as on the map (ridge, glide, sink), climbs are purple dots and the turnpoints are at each end. Hover for distance, plan height, ground height and clearance; a blue dot shows the same point on the map. Drag the title bar to move it and the grip at the bottom-right corner to resize it; place and size are kept, and double-clicking the title bar puts both back. Routes saved before 14 Oct 2026 have no profile: plan again to see it.
 
-**Resolution** — How finely each leg is planned: factor × 24 control points per 60 km of leg (File ▸ Route ▸ Resolution, or Task setup). ×1 puts a point every 1.35 nm, ×2 every 0.67 nm, ×3 every 0.45 nm. A finer line can follow a ridge instead of cutting across it, but takes longer to plan. The factor is kept between sessions (settings.json, `PlanResolution`) and shown in the plan summary header.
+**Resolution** — How finely each leg is planned: factor × 24 control points per 60 km of leg (File ▸ Route ▸ Resolution, or Task setup). ×1 puts a point every 1.35 nm, ×2 every 0.67 nm, ×3 every 0.45 nm. A finer line can follow a ridge instead of cutting across it, but takes longer to plan. The factor is kept between sessions (settings.json, `PlanResolution`) and shown in the route summary header.
 
 **CPU Use** — How many processors Plan Route may use: Light (half), Normal (all but one), Full (all). While planning, the app runs at below-normal priority so Windows stays responsive. Kept between sessions.
 
 **Compare with Free Plan** — With guide lines drawn, also plan the task without them and report the difference per leg and in total. About doubles the run time; work already done in the session is reused.
 
-**Plan summary** — The page shown after each re-plan (and with File ▸ Route ▸ Show Route Summary), also saved beside a saved route as `<name>_summary.md`. Its columns and terms:
+**Route summary** — The page shown after each re-plan (and with File ▸ Route ▸ Show Route Summary; called the plan summary in the code), also saved beside a saved route as `<name>_summary.md`. Its columns and terms:
 - **Header:** weather preset, glider, MacCready, resolution, and when it was planned.
 - **Total:** the plan's time (h:mm and minutes), its length (nm) and the thermal height climbed (ft).
 - **Flight min:** time flying the line.
@@ -117,7 +117,7 @@ Drag the card to move it; double-click to put it back.
   - low (the lowest no-lift height is under about 490 ft above ground).
 - **Thermal-day caution:** on a thermal day (a `T` token in the preset name) the plan climbs in thermals only by circling. Pilots also take thermals in straight flight where the plan cannot know them, so its ridge choices need reviewing.
 
-**Saved route** — File ▸ Route ▸ Save Route writes the plan lines, any guide lines and the summary to a .json file; Load Route puts them back.
+**Saved route** — File ▸ Route ▸ Save Route writes the plan lines, any guide lines and the summary to a .json file; Load Route puts them back, centres the map on them and, if the task plan the route was planned from is still where it was, opens it too with the route's weather and glider, ready to re-plan.
 
 **Status history** — The list of actions under the status line: what was loaded, planned and with what.
 
@@ -163,7 +163,7 @@ Drag the card to move it; double-click to put it back.
 
 So a **higher** MacCready makes thermal height **cheaper**: the plan cuts corners and circles more. A **lower** one makes it dearer: the plan keeps to the ridges and flies slower. It changes which line wins, not only the times, and plans at another value are not comparable with the corpus scores. The what-if editor has its own MacCready (0 kt, best glide, by default) for the arrival estimates; it does not affect Plan Route.
 
-**Thermal height (height debt)** — Height the plan needs that ridge lift does not give it — below the minimum height above ground (100 m, about 330 ft, en route), or short of the arrival height. It is bought by circling, priced at 0.75 × MacCready. Shown as "Thermal" in the plan summary.
+**Thermal height (height debt)** — Height the plan needs that ridge lift does not give it — below the minimum height above ground (100 m, about 330 ft, en route), or short of the arrival height. It is bought by circling, priced at 0.75 × MacCready. Shown as "Thermal" in the route summary.
 
 **Arrival height** — At least 100 m (330 ft) above the ground at each tag point and the finish, or the turnpoint's minimum height when the plan gives one.
 
@@ -177,7 +177,7 @@ So a **higher** MacCready makes thermal height **cheaper**: the plan cuts corner
 
 **Concurrency limit** — The cap CPU Use sets on how much planning work runs at once.
 
-**Development corpus / held-out tasks** — The tasks used to tune and check the planner against real pilots (Innsbruck, Kastelorizo, Monneilleur, Nikolsdorf, St Johann, Crépin, Klippeneck, Torino and others). The held-out tasks (California, Combolcha, Herrere, Montana, North Connel) are never used for tuning or debugging; they test the result.
+**Development corpus / held-out tasks** — The tasks used to tune and check the planner against real pilots (Innsbruck, Kastelorizo, Montmeilleur, Nikolsdorf, St Johann, Crépin, Klippeneck, Torino and others). The held-out tasks (California, Combolcha, Herrere, Montana, North Connel) are never used for tuning or debugging; they test the result.
 
 **Plan / fastest** — A plan's time divided by the fastest pilot's time on the same task: the main score of a corpus run. Under 1 means the plan is faster than the best pilot.
 
