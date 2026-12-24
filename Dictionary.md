@@ -24,11 +24,13 @@ The terms used in the FlightPlanner app (FlightPlannerApp) and its planner (Flig
 - `W15`: the surface wind, kt (direction from the file). In MSFS the wind is full strength up to about 820 ft above ground and tapers above, and the planner uses it that way.
 - `T8-12`: a thermal day, with its thermal strength range. Such a plan's summary carries a thermal-day caution.
 
-**What-if glider** — The glider you place on the map yourself (Shift + click), when not connected to the sim. Dropped with a click within 0.5 nm of a plan line, it starts at the plan's height there, so the node card reads as on plan; Shift + drag from open map samples the height where you press and drops the glider where you let go, 1,000 ft above the sampled height (usually higher above the ground than a plain drop). Shift + drag on the glider rotates it. **Remove** in its popup takes it off the map (no arrival heights, no next node) until it is dropped again. Click it to edit its height (MSL), glider type, wind and MacCready. Its glider type is the one Plan Route plans for; Task setup sets it too.
+**What-if glider** — The glider you place on the map yourself (Shift + click), when not connected to the sim. Dropped with a click within 0.5 nm of a plan line, it starts at the plan's height there, so the node card reads as on plan; Shift + drag from open map samples the height where you press and drops the glider where you let go, 1,000 ft above the sampled height (usually higher above the ground than a plain drop). Shift + drag on the glider rotates it. **Remove** in its popup takes it off the map (no arrival heights, no next node) until it is dropped again. Click it to edit its height (MSL), glider type and MacCready; its wind is set on the wind vane. Its glider type is the one Plan Route plans for; Task setup sets it too.
 
 **Sim aircraft** — Your aircraft in MSFS when the app is connected to the sim: position, height, airspeed and wind come from the sim once a second.
 
-**Wind vane** — The wind arrow on the map. Task setup and Plan Route set it to the weather preset's wind.
+**Wind vane** — The wind arrow on the map: the wind the what-if glider uses, the plan's wind at its leg (with dynamic weather, that leg's weather over the ground beneath it). Click it for the **wind card**: the plan's wind there, your own wind to set, and **Plan wind** to go back. Drag moves it; Shift + drag turns it, setting your wind's direction. It glows orange while your wind is in force.
+
+**Your wind** — A temporary wind you set on the wind card or by turning the vane, for a wind other than the plan's. The what-if glider, arrival heights, speed to fly, the gap warning and the ridge click use it; planning never does. It lasts for the leg it was set on, until the glider is nearer another leg and over 1 nm from its own, or until **Plan wind**, a new plan, Load Route or Task setup.
 
 ### Lines on the map
 

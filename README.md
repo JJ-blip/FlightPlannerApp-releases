@@ -134,8 +134,12 @@ On the map:
   line, otherwise 1,000 ft above the ground (or the start's maximum height inside the start
   cylinder). **Shift + drag** from open map drops it where you let go, 1,000 ft above the
   ground where you pressed; **Shift + drag** on the glider turns it. Click it for its height,
-  glider, wind and MacCready, or to remove it. Every route line then shows the height above
+  glider and MacCready, or to remove it. Every route line then shows the height above
   ground it would arrive with (**Direct**, or **Follow Route**).
+- The **wind vane** shows the wind the what-if glider uses: the plan's, for the leg it is on.
+  Click it for the wind card, to set **your wind** instead (what-if only, never planning) or
+  go back to the **Plan wind**; **Shift + drag** turns it. It glows orange while your wind is
+  in force, which lasts for that leg. Drag it to move it.
 - **Connect** links to MSFS 2024: the glider is drawn where it is, with its height, airspeed
   and the wind, and the arrival heights follow it.
 - **N / T** north-up or track-up, **C** centres on the glider, **R** clears the vario trail.

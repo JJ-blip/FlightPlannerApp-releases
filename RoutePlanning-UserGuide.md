@@ -13,8 +13,16 @@ the README).
 
 ## Before you plan
 1. **Load the task:** File › Load Task Plan, then choose the task's .PLN.
-2. **Weather:** the planner uses the task's weather preset (.WPR). If it can't find one, it
-   asks you for it. The preset sets the wind and thermal strength the plan uses.
+2. **Weather:** the planner uses the task's weather: its dynamic weather file (.DWPR) if the
+   task folder has one, else its weather preset (.WPR). If it finds neither, it asks you for
+   one. The weather sets the wind and thermal strength the plan uses.
+   - **Dynamic weather (.DWPR)** changes through the day. Each leg is planned in the weather
+     at its expected mid-time, and the ridge wind is stronger over high ground (about 1 kt
+     per 1,000 ft above the weather's base elevation) and weaker below it. The Route Summary's
+     **Weather** column shows each leg's moment and wind.
+   - The **wind vane** shows the wind for the leg the what-if glider is on. Click it to try
+     a wind of your own for that leg; it glows orange while yours is in force, and **Plan
+     wind** goes back. Planning always uses the task's weather.
 3. **Check the settings:**
    - **Glider:** the polar used, always at maximum weight.
    - **MacCready:** the climb rate you expect in thermals. A higher setting means faster
@@ -33,7 +41,7 @@ the README).
    - Parts of a line inside a turnpoint cylinder are dropped, so a line through a
      cylinder becomes two lines.
    - A line is ignored if it is more than 10 km from the leg, shorter than 300 m, or about
-     equally close to two legs. The status log counts the lines ignored and the Plan
+     equally close to two legs. The status log counts the lines ignored and the Route
      Summary says why.
 
    ![Guide lines: the route flies free to your line, follows it within 300 m, then flies free to the turnpoint](RoutePlanning-GuideLines.svg)
@@ -127,15 +135,16 @@ relies on the plan's lift, so on a weak day allow more.
 planned. Work the lift for longer, or pick another way round.
 
 ## Gap ahead
-A **solid red card** under the node card, with a red **✕** on the map, warns of a pass you
-have to cross to carry on with the route, when you're off the plan and too low for it from
-where you are now. Get it wrong and you won't get through:
+A **solid red card** under the node card, with a red **✕** on the map, warns of a critical pass
+on the plan, when you're off the plan, the plan has no more ridge lift before the pass, and a
+glide from where you are would arrive too low. Get it wrong and you won't get through:
 
-`GAP (8230) · 5.1 nm`
-`Pass at 8560 · need +1200`
+`GAP (6320) · 6.4 nm`
+`Pass at 6650 · arrive −480`
 
 This is the lowest way through (its ground height), how far away it is, the height to pass
-it at (100 m above that), and how much more height you need.
+it at (100 m above that), and the height you'd arrive with compared with it, after gliding
+there in still air at the best speed for the wind.
 
 - **It uses where you actually are**, not the plan. The planner looks from your position
   towards the plan 15 km further on, and 3 km either side of that line.
@@ -144,17 +153,28 @@ it at (100 m above that), and how much more height you need.
 - **If the plan already knows the pass,** the card uses the plan's own heights: a gap within
   1.5 km of a key crossing, or of a crest or pass node ahead, takes that one's figures.
   Anything else, like a col the plan doesn't go near, uses the terrain's height + 100 m.
-- **It only appears when you're off the plan:** 1,000 ft or more below the height to pass
-  at, and either 500 ft or more below the plan's height here or over 1 km from its line.
-  It goes again once you're within 500 ft of the pass height, and the ✕ goes with it.
+- **It only appears for a critical pass, when you're off the plan:**
+  - you'd arrive 300 ft or more below the height to pass at;
+  - you're either 500 ft or more below the plan's height here, or over 1 km from its line;
+  - the plan has no ridge lift left between you and the pass: the plan glides the rest, so
+    this is the last chance to climb;
+  - the plan itself crosses the pass, within 1.5 km, less than 1,000 ft above its ground: a
+    tight crossing. A col the plan doesn't go near doesn't warn;
+  - you're past the start (3 km along the plan).
+  It goes again once you'd arrive within 100 ft of the pass height, and the ✕ goes with it.
+  With the sim it waits 20 s before showing and 30 s before going, so it doesn't flicker.
 - **It stays with you:** it follows the node card when you drag it, and keeps showing your
   own gap while you inspect another node.
-- **It doesn't allow for the glide** to the gap, so you'll need a bit more than it says.
+- **It allows for the glide** to the gap, straight there into the wind your glider has (the
+  sim's, or the what-if glider's: its leg's wind, or your wind set on the wind vane's card),
+  with no lift on the way. Planned thermals are never taken off it.
 - **To try it out,** with the sim not connected, drop the what-if glider low in a valley
   on the plan. The check then uses the what-if glider's position and height.
 
 **How to use it:** find the height before you go further in, or choose another way out
-while you still can.
+while you still can. It's meant to come on at the last lift before the pass, before you
+commit to a valley with none: on the Barcelonnette task it warned the pilots who landed out
+below the Col du Glandon while they were still on the crest before the valley.
 
 ## Turn sign
 A **blue disc** below and to the left of your glider shows which way to go at the plan's next
